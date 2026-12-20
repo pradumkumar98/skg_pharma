@@ -5,11 +5,12 @@ import { useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 const slides = [
   {
-    label: "SKG Pharma",
+    label: "Our purpose",
     image: "family.webp",
     kicker: "SKG Pharma • A division of Pharma India®",
-    lines: ["For the people", "who care for", "one another."],
-    text: "SKG Pharma works with pharmacies and clinics across India to bring medicines, herbal formulations and nutritional supplements to families.",
+    heading: "Healthcare starts",
+    accent: "close to home.",
+    text: "From the clinic around the corner to your neighbourhood pharmacy, SKG Pharma connects families with medicines, herbal formulations and nutritional supplements.",
     link: "Explore our products",
     url: "/#featured",
   },
@@ -17,18 +18,20 @@ const slides = [
     label: "Quality",
     image: "hero-pharma-quality.jpg",
     kicker: "Quality at SKG Pharma",
-    lines: ["Following each", "batch from receipt", "to dispatch."],
-    text: "A batch number connects a pack on the pharmacy shelf to its supply records. See what we check and how to raise a concern.",
-    link: "Follow a batch",
+    heading: "The checks behind",
+    accent: "every pack.",
+    text: "Before dispatch, we check the batch number, expiry date and seal. If you ever have a concern about a pack, those details help us trace it.",
+    link: "See our quality checks",
     url: "/quality",
   },
   {
-    label: "For professionals",
+    label: "Partners",
     image: "dispatch.webp",
     kicker: "Pharmacies, clinics and stockists",
-    lines: ["Supporting the", "people who care", "for our families."],
-    text: "Find pack information for your pharmacy, request documentation for a clinic or discuss supply for your district.",
-    link: "Professional enquiries",
+    heading: "Local partners.",
+    accent: "A shared purpose.",
+    text: "Tell us which products your patients ask for. Our team helps pharmacies, clinics and distributors plan supply for the communities they serve.",
+    link: "Partner with SKG",
     url: "/partnerships",
   },
 ];
@@ -58,17 +61,18 @@ export function HeroMedia({ video }: { video: boolean }) {
         <div aria-live="polite" className="story" key={current}>
           <div className="kicker">{s.kicker}</div>
           <h1>
-            {s.lines[0]}
-            <br />
-            {s.lines[1]}
-            <br />
-            <em>{s.lines[2]}</em>
+            {s.heading} <em>{s.accent}</em>
           </h1>
           <p>{s.text}</p>
           <Link className="action" href={s.url}>
             {s.link}
             <ArrowRight size={20} />
           </Link>
+          {current === 0 && (
+            <Link className="story-link" href="/about-us">
+              Our company <ArrowRight size={17} />
+            </Link>
+          )}
           {video && current === 1 && (
             <button
               className="ml-4"

@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Questions } from "@/components/Questions";
 export const metadata = pageMetadata("/");
@@ -8,18 +9,18 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroMedia } from "@/components/HeroMedia";
 import { Showcase } from "@/components/Showcase";
 import { Story } from "@/components/Editorial";
-import { PackGuide } from "@/components/PackGuide";
 
 export default function Home() {
   return (
     <>
+      <PageData path="/" />
       <HeroMedia video={existsSync("public/hero_video.mp4")} />
       <Showcase />
       <section className="deep assurance">
         <div className="wrap block-space split">
           <div>
             <div className="kicker">Medicine quality</div>
-            <h2>What we check before dispatch</h2>
+            <h2>Inside our quality checks</h2>
             <p>
               When a shipment arrives, our team compares the product and batch
               details with the accompanying records. Before it leaves, we check
@@ -62,7 +63,7 @@ export default function Home() {
       </section>
       <Story
         label="About SKG Pharma"
-        title="From our team to your neighbourhood pharmacy"
+        title="The people behind SKG Pharma"
         image="office.jpg"
         href="/about-us"
         link="More about SKG Pharma"
@@ -82,33 +83,54 @@ export default function Home() {
           Meet our partners <ArrowUpRight size={18} />
         </Link>
       </Story>
-      <section className="wash">
-        <div className="wrap block-space split">
-          <div>
-            <div className="kicker">Contact SKG Pharma</div>
-            <h2>How can we help you?</h2>
-            <p>
-              For a product question, keep the name and pack size handy. For a
-              supply enquiry, tell us about your organisation and the area you
-              serve.
-            </p>
-          </div>
-          <div className="pathways">
+      <section className="wash" id="pack-guide">
+        <div className="wrap block-space">
+          <div className="kicker">Get in touch</div>
+          <h2>How can we help?</h2>
+          <div className="audiences">
             {[
-              ["Ask about a product", "/contact-us#inquiry"],
-              ["Report a packaging concern", "/quality#report"],
-              ["Pharmacies and distributors", "/partnerships"],
-              ["Clinics and institutions", "/contact-us?topic=clinic#inquiry"],
-            ].map(([title, url]) => (
+              [
+                "Patients & families",
+                "Read a pack label, ask about a product or report a concern.",
+                "Patient support",
+                "/patient-support",
+                "pack-support.webp",
+              ],
+              [
+                "Pharmacies & distributors",
+                "Discuss local availability, stock requirements and distribution partnerships.",
+                "Explore partnerships",
+                "/partnerships",
+                "dispatch.webp",
+              ],
+              [
+                "Clinics & institutions",
+                "Request product documentation or discuss supply for your clinic.",
+                "Contact our team",
+                "/contact-us?topic=clinic#inquiry",
+                "counter.webp",
+              ],
+            ].map(([title, copy, action, url, photo]) => (
               <Link key={url} href={url}>
-                {title}
-                <ArrowUpRight />
+                <Image
+                  src={"/images/" + photo}
+                  width={640}
+                  height={420}
+                  alt=""
+                  sizes="(max-width:760px) 90vw,30vw"
+                />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+                <span>
+                  {action}
+                  <ArrowUpRight size={18} />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
-      <PackGuide />
+
       <Questions />
     </>
   );

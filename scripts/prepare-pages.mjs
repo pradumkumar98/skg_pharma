@@ -24,6 +24,19 @@ const urls = Array.from(
 );
 assert(urls.length > 0, "Empty sitemap");
 const titles = new Set();
+const descriptions = new Set();
+const robots = readFileSync("out/robots.txt", "utf8");
+assert(
+  robots.includes("Sitemap: " + urls[0].origin + "/sitemap.xml"),
+  "Sitemap and robots disagree",
+);
+assert(
+  new Set(urls.map((url) => url.href)).size === urls.length,
+  "Duplicate URLs",
+);
+for (const [, image] of xml.matchAll(/<image:loc>(.*?)<\/image:loc>/g)) {
+  assert(existsSync(join("out", new URL(image).pathname)), image);
+}
 for (const url of urls) {
   const file =
     url.pathname === "/" ? "index.html" : url.pathname.slice(1) + ".html";
@@ -31,6 +44,18 @@ for (const url of urls) {
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert(title && !titles.has(title), "Missing or duplicate title: " + file);
   titles.add(title);
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(
+    desc && !descriptions.has(desc),
+    "Duplicate or missing description: " + file,
+  );
+  descriptions.add(desc);
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1, file);
+  assert(!html.includes("skgpharma.co.in"), "Old domain on " + file);
+  const preview = html.match(
+    /<meta property="og:image" content="([^"]+)"/,
+  )?.[1];
+  assert(preview && existsSync(join("out", new URL(preview).pathname)), file);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(
     canonical && new URL(canonical).href === url.href,
@@ -44,7 +69,11 @@ for (const url of urls) {
     html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g),
     (match) => JSON.parse(match[1]),
   );
-  assert(blocks.length > 0, "Missing structured data: " + file);
+  const nodes = blocks.flatMap((block) => block["@graph"] || [block]);
+  assert(
+    nodes.some((node) => node["@id"] === url.href + "#webpage"),
+    "Missing page entity: " + file,
+  );
   if (url.pathname.startsWith("/products/")) {
     const product = blocks
       .flatMap((block) => block["@graph"] || [])

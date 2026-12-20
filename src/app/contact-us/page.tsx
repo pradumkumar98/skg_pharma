@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Offices, Steps } from "@/components/Editorial";
 import { Suspense } from "react";
@@ -7,11 +8,12 @@ export const metadata = pageMetadata("/contact-us");
 export default function Contact() {
   return (
     <>
+      <PageData path="/contact-us" />
       <section className="wash">
         <div className="wrap block-space split contact">
           <div>
-            <div className="kicker">Contact SKG Pharma</div>
-            <h1>Talk to our team</h1>
+            <div className="kicker">Product and trade support</div>
+            <h1>Contact SKG Pharma</h1>
             <p>
               Have a question about a pack? Tell us its full name and what you’d
               like to check. For clinic or pharmacy enquiries, include your

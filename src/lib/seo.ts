@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
 
-export const origin = new URL(
+const configured = new URL(
   process.env.SITE_URL || "https://" + SITE_CONFIG.website,
-).origin;
+);
+// Old Cloudflare build settings may still contain the previous domain.
+export const origin = /^(www\.)?skgpharma\.co\.in$/.test(configured.hostname)
+  ? "https://" + SITE_CONFIG.website
+  : configured.origin;
 export function absolute(path: string) {
   return new URL(path, origin).href;
 }
@@ -14,13 +18,23 @@ export const pages = {
     "Explore SKG Pharma medicines, herbal products and supplements. Learn about our quality checks, read pack information and contact our team.",
     "family.webp",
   ],
+  "/patient-support": [
+    "Patient support and medicine safety",
+    "Read an SKG Pharma pack, ask a product question, report packaging concerns or find India’s official channel for reporting suspected side effects.",
+    "pack-support.webp",
+  ],
+  "/hi/pack-guide": [
+    "दवा का लेबल कैसे पढ़ें? बैच नंबर, सामग्री और EXP",
+    "दवा के डिब्बे, बोतल और स्ट्रिप पर नाम, सामग्री, बैच नंबर और एक्सपायरी की तारीख कहाँ देखें? SKG Pharma की सरल हिन्दी गाइड पढ़ें।",
+    "pack-support.webp",
+  ],
   "/products": [
-    "Product catalogue",
+    "Product catalogue | Medicines and supplements",
     "Browse SKG Pharma tablets, syrups, capsules, injections and herbal products. Compare pack photos, ingredient information and pack sizes.",
     "pack-support.webp",
   ],
   "/about-us": [
-    "About us",
+    "About our pharmaceutical business in India",
     "Learn how SKG Pharma, a division of Pharma India, works with families, pharmacies, clinics and distribution partners across India.",
     "office.jpg",
   ],
@@ -35,7 +49,7 @@ export const pages = {
     "counter.webp",
   ],
   "/board": [
-    "Leadership and partners",
+    "Leadership and business partners",
     "Meet Santosh Kumar Gupta, Abhilash Kumar Gupta and Anuj Gupta, the partners behind SKG Pharma’s operations and business development.",
     "office.jpg",
   ],
@@ -53,6 +67,15 @@ export function metadataFor(
   image: string,
 ): Metadata {
   const url = absolute(path);
+  const preview =
+    path === "/"
+      ? {
+          url: absolute("/images/skg-family.jpg"),
+          alt: "SKG Pharma • Healthcare starts close to home.",
+          width: 1200,
+          height: 630,
+        }
+      : { url: absolute(image), alt: title };
   const fullTitle = path === "/" ? title : title + " | SKG Pharma";
   return {
     title: { absolute: fullTitle },
@@ -61,17 +84,17 @@ export function metadataFor(
     openGraph: {
       type: "website",
       siteName: "SKG Pharma",
-      locale: "en_IN",
+      locale: path.startsWith("/hi/") ? "hi_IN" : "en_IN",
       title: fullTitle,
       description,
       url,
-      images: [absolute(image)],
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [absolute(image)],
+      images: [preview],
     },
   };
 }

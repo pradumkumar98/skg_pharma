@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Editorial, Partner, Story, Steps } from "@/components/Editorial";
 import { SITE_CONFIG as site } from "@/data/site";
@@ -6,9 +7,10 @@ export const metadata = pageMetadata("/quality");
 export default function Quality() {
   return (
     <>
+      <PageData path="/quality" />
       <Editorial
         label="Quality assurance"
-        title="Quality checks from receipt to dispatch"
+        title="How we check each shipment"
         image="quality-warehouse"
       >
         <p>

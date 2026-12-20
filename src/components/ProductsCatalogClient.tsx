@@ -13,6 +13,18 @@ import {
 } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 
+const rangeNames = {
+  All: "All products",
+  Allopathic: "Medicines",
+  Herbal: "Herbal & Ayurvedic",
+  Nutraceutical: "Nutrition",
+};
+const arrangements = {
+  All: ["calci-k27-softgel", "lycomin-v-syrup", "maxazyme-plus-syrup"],
+  Allopathic: ["anamol-p-tablets", "maxazyme-plus-syrup", "gd-rex-syrup"],
+  Herbal: ["gasozyl-plus-syrup", "liveron-syrup", "zeerex-cough-syrup"],
+  Nutraceutical: ["calci-k27-softgel", "lycomin-v-syrup", "irrovit-plus-syrup"],
+};
 const CATEGORIES = Array.from(new Set(PRODUCTS.map((p) => p.category)));
 
 export function ProductsCatalogClient() {
@@ -67,38 +79,48 @@ export function ProductList({
         <div className="wrap block-space split catalogue">
           <div>
             <div className="kicker">SKG Pharma</div>
-            <h1>Our products</h1>
+            <h1>Our product range</h1>
             <p>
-              Browse our medicines, herbal formulations and nutritional
-              supplements. Each product page includes a pack photo, pack size
-              and ingredient information.
+              Explore medicines, Ayurvedic formulations and nutritional
+              supplements from SKG Pharma. Select a pack to see its ingredients
+              and available size.
             </p>
           </div>
-          <Image
-            src="/images/pack-support.webp"
-            preload
-            alt="A pharmacist showing a customer a medicine carton"
-            width={960}
-            height={600}
-            sizes="(max-width:960px) 90vw,45vw"
-          />
+          <div className="portfolio-stage" key={division}>
+            {(Array.isArray(arrangements[division])
+              ? arrangements[division]
+              : arrangements.All
+            ).map((slug) => (
+              <Image
+                key={slug}
+                alt=""
+                src={"/images/products/" + slug + ".webp"}
+                width={520}
+                height={520}
+                sizes="(max-width:960px) 36vw,20vw"
+                preload
+              />
+            ))}
+          </div>
         </div>
       </section>
       <section className="wrap py-12">
+        <div
+          className="division-picker"
+          role="group"
+          aria-label="Product range"
+        >
+          {DIVISIONS.map(({ value }) => (
+            <button
+              key={value}
+              aria-pressed={division === value}
+              onClick={() => updateUrl(value, "All", "All")}
+            >
+              {rangeNames[value]}
+            </button>
+          ))}
+        </div>
         <div className="filters">
-          <select
-            aria-label="Division"
-            value={division}
-            onChange={(e) =>
-              updateUrl(e.target.value as ProductDivision, form, category)
-            }
-          >
-            {DIVISIONS.map((d) => (
-              <option key={d.value} value={d.value}>
-                {d.label}
-              </option>
-            ))}
-          </select>
           <select
             aria-label="Dosage form"
             value={form}

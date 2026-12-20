@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import {
   Editorial,
@@ -11,6 +12,7 @@ export const metadata = pageMetadata("/about-us");
 export default function About() {
   return (
     <>
+      <PageData path="/about-us" />
       <Editorial
         label="A division of Pharma India®"
         title="About SKG Pharma"
@@ -35,7 +37,7 @@ export default function About() {
         label="Our purpose"
         title="Helping families understand what’s on the label"
         image="counter.webp"
-        href="/#pack-guide"
+        href="/patient-support#pack-guide"
         link="Read our pack guide"
       >
         <p>

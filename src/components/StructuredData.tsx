@@ -32,6 +32,27 @@ export function CompanyData() {
               name: "Pharma India",
             },
             areaServed: "IN",
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              telephone: site.phoneHref.slice(4),
+              email: site.email,
+              url: absolute("/contact-us"),
+              hoursAvailable: {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                ],
+                opens: "10:00",
+                closes: "18:30",
+              },
+            },
+
             email: site.email,
             telephone: site.phoneHref.slice(4),
             address: site.offices.map((o) => ({
@@ -48,7 +69,7 @@ export function CompanyData() {
             url: absolute("/"),
             name: "SKG Pharma",
             publisher: { "@id": company },
-            inLanguage: "en-IN",
+            inLanguage: ["en-IN", "hi-IN"],
           },
         ],
       }}
@@ -60,6 +81,7 @@ export function CatalogueData() {
     <StructuredData
       data={{
         "@type": "ItemList",
+        "@id": absolute("/products#catalogue"),
         name: "SKG Pharma product catalogue",
         itemListElement: PRODUCTS.map((p, i) => ({
           "@type": "ListItem",
@@ -78,7 +100,20 @@ export function ProductData({ product: p }: { product: Product }) {
       data={{
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": url + "#webpage",
+            url,
+            name: p.name,
+            description: p.subtitle,
+            isPartOf: { "@id": absolute("/#website") },
+            publisher: { "@id": company },
+            mainEntity: { "@id": url + "#product" },
+            breadcrumb: { "@id": url + "#breadcrumb" },
+            inLanguage: "en-IN",
+          },
+          {
             "@type": "Product",
+            "@id": url + "#product",
             url,
             name: p.name,
             description: p.subtitle,
@@ -93,6 +128,7 @@ export function ProductData({ product: p }: { product: Product }) {
           },
           {
             "@type": "BreadcrumbList",
+            "@id": url + "#breadcrumb",
             itemListElement: [
               ["Home", absolute("/")],
               ["Products", absolute("/products")],

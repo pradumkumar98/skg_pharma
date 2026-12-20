@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { chief, partners, type Leader } from "@/data/board";
 import Image from "next/image";
@@ -27,10 +28,11 @@ function Portrait({ person }: { person: Leader }) {
 export default function Team() {
   return (
     <>
+      <PageData path="/board" />
       <section className="wash">
         <div className="wrap block-space">
           <div className="kicker">Our team</div>
-          <h1>Leadership and partners</h1>
+          <h1>Meet the people behind SKG Pharma</h1>
           <div className="chief">
             <Portrait person={chief} />
             <div>

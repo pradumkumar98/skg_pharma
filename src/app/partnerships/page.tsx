@@ -1,3 +1,4 @@
+import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Editorial, Story, Steps, Partner } from "@/components/Editorial";
 import Link from "next/link";
@@ -5,9 +6,10 @@ export const metadata = pageMetadata("/partnerships");
 export default function Partnerships() {
   return (
     <>
+      <PageData path="/partnerships" />
       <Editorial
         label="Partnerships"
-        title="Bring SKG Pharma to your local market"
+        title="Bring SKG Pharma to your district"
         image="dispatch.webp"
       >
         <p>

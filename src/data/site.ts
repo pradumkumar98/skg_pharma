@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: "Quality-Assured Pharmaceutical & Herbal Formulations",
   subTagline:
     "Delivering trusted, batch-verified medicines and wellness solutions across India through ethical sourcing and disciplined distribution.",
-  website: "www.skgpharma.co.in",
+  website: "skgpharma.in",
   email: "skgpharma51@gmail.com",
   phoneDisplay: "+91-8881867000",
   phoneHref: "tel:+918881867000",
@@ -36,4 +36,3 @@ export function buildWhatsAppUrl(customMessage?: string): string {
   const msg = encodeURIComponent(customMessage || SITE_CONFIG.whatsappDefaultMessage);
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${msg}`;
 }
-

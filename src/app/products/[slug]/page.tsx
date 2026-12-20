@@ -27,11 +27,13 @@ export async function generateMetadata({
 
   return metadataFor(
     "/products/" + product.slug,
-    product.name,
-    product.subtitle +
+    product.name + " – Pack details",
+    product.name +
+      " • " +
+      product.subtitle +
       ". Pack size: " +
       product.packing +
-      ". View pack photos and ingredient details from SKG Pharma.",
+      ".",
     product.image,
   );
 }
@@ -59,9 +61,13 @@ export default async function ProductDetailPage({
       <section className="wash">
         <div className="wrap block-space split detail">
           <div>
-            <Link className="more" href="/products">
-              ← All products
-            </Link>
+            <nav aria-label="Breadcrumb" className="crumbs">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/products">Products</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{product.name}</span>
+            </nav>
             {feature ? (
               <ProductPoster product={product} scene={feature.scene} large />
             ) : (
@@ -92,9 +98,9 @@ export default async function ProductDetailPage({
             </div>
             <h1>{product.name}</h1>
             <p>{product.subtitle}</p>
-            <h3>Pack size</h3>
+            <h2 className="detail-label">Pack size</h2>
             {product.packing}
-            <h3>Composition</h3>
+            <h2 className="detail-label">What is in {product.name}?</h2>
             {product.ingredientsPending ? (
               <div>
                 {product.shortComposition}
@@ -118,7 +124,7 @@ export default async function ProductDetailPage({
             )}
             {feature && (
               <>
-                <h3>How the ingredients work</h3>
+                <h2 className="detail-label">How the ingredients work</h2>
                 <p>{feature.summary}</p>
                 <div className="sources">
                   {feature.sources.map(([label, url]) => (
@@ -168,6 +174,9 @@ export default async function ProductDetailPage({
               </p>
               <Link className="more" href="/quality#report">
                 Report a packaging issue →
+              </Link>
+              <Link className="more block" href="/patient-support#safety">
+                Report a suspected side effect ↗
               </Link>
             </div>
             <div>
