@@ -6,3 +6,6 @@ https://:project.pages.dev/*
 
 https://:preview.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

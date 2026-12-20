@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "wrangler pages dev out",
+    "start": "wrangler dev",
     "lint": "eslint",
-    "pages:preview": "npm run build && wrangler pages dev out",
-    "pages:deploy": "npm run build && wrangler pages deploy out",
+    "pages:preview": "npm run build && wrangler dev",
+    "pages:deploy": "npm run build && wrangler deploy",
     "postbuild": "node scripts/prepare-pages.mjs"
   },
   "dependencies": {
