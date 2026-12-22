@@ -25,8 +25,8 @@ export function Footer() {
           </div>
           <div>
             <strong>Quick links</strong>
-            <Link lang="hi" href="/hi/pack-guide">
-              दवा का लेबल कैसे पढ़ें?
+            <Link href="/hi/pack-guide">
+              Medicine pack guide (Hindi)
             </Link>
             {resources.map(([n, q]) => (
               <Link key={q} href={q}>

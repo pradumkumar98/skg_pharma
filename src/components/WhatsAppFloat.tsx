@@ -9,7 +9,7 @@ export function WhatsAppFloat() {
       href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat on WhatsApp with SKG Pharma (${SITE_CONFIG.phoneDisplay})`}
+      aria-label={`Chat on WhatsApp with SKG Pharma (+${SITE_CONFIG.whatsappNumber})`}
       className="group fixed bottom-3 right-2 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] p-2.5 sm:p-3.5 text-white shadow-xl shadow-emerald-950/25 transition-all duration-300 hover:bg-[#1ebe5d] hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6"
     >
       <span className="relative flex h-6 w-6 items-center justify-center">

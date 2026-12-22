@@ -21,9 +21,9 @@ export const partners: Leader[] = [
     bio: "Abhilash brings his pharmacy training to the day-to-day questions partners ask about formulations, pack sizes and product information. His focus is helping pharmacy teams communicate their requirements clearly.",
   },
   {
-    name: "Anuj Gupta",
+    name: "Anuj Singh",
     title: "Partner, Business Development",
-    photo: null,
+    photo: "/images/anuj-singh.webp",
     focus: "Trade partnerships and regional outreach",
     bio: "Anuj focuses on relationships with stockists and distribution partners. His work connects conversations about local demand with practical questions about territory coverage, product availability and follow-up.",
   },

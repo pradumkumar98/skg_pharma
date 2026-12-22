@@ -529,116 +529,173 @@ html {
 .campaign {
   position: relative;
   isolation: isolate;
-  color: white;
-  background: #03295e;
-}
-.scenery,
-.scenery:after,
-.scenery video {
-  position: absolute;
-  inset: 0;
+  color: var(--brand-blue-dark);
+  background: var(--brand-blue-light);
 }
 .scenery {
+  position: absolute;
+  inset: 0 0 0 20%;
   z-index: -1;
+  overflow: hidden;
 }
-.scenery img,
-.scenery video {
-  width: 100%;
-  height: 100%;
+.scenery img {
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 42%;
 }
-.scenery:after {
+.scenery::after {
   content: "";
-  background:
-    linear-gradient(
-      90deg,
-      #001d50 0%,
-      #032e68ed 27%,
-      #053574aa 46%,
-      transparent 69%
-    ),
-    linear-gradient(0deg, #001f5066, transparent 36%);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--brand-blue-light) 4%,
+    color-mix(in srgb, var(--brand-blue-light) 65%, transparent) 19%,
+    transparent 43%
+  );
 }
-
-.campaign-1 .scenery:after,
-.campaign-2 .scenery:after {
-  background: linear-gradient(90deg, #001e50fa, #002961d9 40%, transparent 73%);
-}
-.campaign-2 .scenery img {
-  width: 70% !important;
-  margin-left: auto;
-}
-.campaign .wrap {
-  min-height: clamp(550px, 72svh, 800px);
-  display: flex;
-  flex-direction: column;
+.campaign-layout {
+  min-height: clamp(520px, 70svh, 690px);
+  display: grid;
+  grid-template-rows: 1fr auto;
 }
 .story {
-  margin-block: auto;
-  padding: 64px 0 56px;
+  align-self: center;
+  max-width: 58%;
+  padding-block: 48px 36px;
 }
 .story .kicker {
-  color: inherit;
-  font-size: 12px;
-  letter-spacing: 0.13em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
 }
 .story h1 {
-  font-size: clamp(42px, 4.68vw, 78px);
-  letter-spacing: -0.055em;
-  font-weight: 700;
-  line-height: 1.08;
-  margin: 22px 0;
+  margin-block: 20px;
+  font-size: clamp(38px, 4.3vw, 72px);
+  font-weight: 750;
+  letter-spacing: -0.052em;
+  line-height: 1.07;
 }
-.story em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  font-size: 1.08em;
+.story h1 span {
+  display: block;
+  color: #244b7a;
 }
-
 .story p {
-  font-size: clamp(16px, 1.27vw, 20px);
-  max-width: min(38vw, 520px);
-  line-height: 1.65;
+  max-width: 28rem;
+  color: #334965;
+  font-size: clamp(16px, 1.28vw, 19px);
+  line-height: 1.7;
 }
-.story .action {
-  margin-top: 30px;
-  padding: 0 27px;
-  min-height: 55px;
-  gap: 25px;
+.story-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 24px;
 }
-.campaign .action {
-  background: white;
-  color: #003893;
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--brand-blue);
+  font-size: 14px;
+  font-weight: 650;
+}
+.story-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .chapters {
-  display: flex;
-  gap: 20px;
-  padding-bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 440px);
+  padding-bottom: 24px;
 }
 .chapters button {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  border-top: 2px solid #859eb38c;
-  padding-top: 14px;
-  width: clamp(120px, 11vw, 176px);
+  min-height: 44px;
+  border-top: 2px solid #a7bbd2;
+  color: #334965;
+  text-align: left;
   font-weight: 650;
   font-size: 14px;
 }
-.chapters [aria-pressed="true"] {
-  border-color: #ff791c;
-}
-.chapters span {
-  opacity: 0.72;
-  font-size: 12px;
-}
 .chapters button:hover {
-  border-color: currentColor;
+  color: var(--brand-blue);
+  border-color: var(--brand-blue);
 }
-.story {
-  animation: enter 0.45s ease-out;
+.chapters [aria-pressed="true"] {
+  border-color: var(--brand-orange-hover);
+  color: var(--brand-blue-dark);
+  font-weight: 750;
+}
+.campaign :is(a, button):focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .campaign {
+    display: grid;
+  }
+  .campaign-layout {
+    display: contents;
+  }
+  .story {
+    grid-row: 1;
+    width: 88%;
+    max-width: none;
+    margin-inline: auto;
+    padding-block: 28px 20px;
+  }
+  .story .kicker {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .story .kicker::before {
+    flex: 0 0 22px;
+  }
+  .story h1 {
+    margin-block: 12px 14px;
+    font-size: clamp(30px, 9vw, 54px);
+  }
+  .story p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .story-actions {
+    gap: 4px 16px;
+    margin-top: 14px;
+  }
+  .story-actions .action {
+    min-height: 46px;
+    padding-inline: 16px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .scenery {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    z-index: auto;
+    height: clamp(205px, 56vw, 340px);
+  }
+  .scenery img {
+    object-position: right 45%;
+    transform: scale(1.3);
+    transform-origin: right center;
+  }
+  .scenery::after {
+    content: none;
+  }
+  .chapters {
+    grid-row: 3;
+    width: 88%;
+    margin-inline: auto;
+    padding-block: 14px 8px;
+    gap: 10px;
+  }
+  .chapters button {
+    font-size: 13px;
+  }
 }
 @keyframes enter {
   from {
@@ -756,30 +813,8 @@ html {
   .bar nav {
     gap: 14px;
   }
-  .story h1 {
-    font-size: 4.7vw;
-  }
 }
 @media (max-width: 960px) {
-  .campaign .wrap {
-    min-height: 575px;
-  }
-  .story p {
-    max-width: 46vw;
-  }
-  .scenery img {
-    object-position: 60% center;
-  }
-  .scenery:after {
-    background: linear-gradient(90deg, #001c50, #00295be6 36%, transparent 76%);
-  }
-  .chapters {
-    gap: 10px;
-  }
-  .chapters button {
-    font-size: 13px;
-    width: 125px;
-  }
   .reverse .scene {
     order: 0;
   }
@@ -791,61 +826,6 @@ html {
   }
 }
 @media (max-width: 720px) {
-  .campaign .wrap {
-    min-height: 0;
-  }
-  .scenery {
-    height: clamp(260px, 73vw, 390px);
-    bottom: auto;
-  }
-  .scenery img {
-    object-position: 98% 32%;
-  }
-  .campaign-2 .scenery img {
-    width: 100% !important;
-  }
-  .campaign .scenery:after {
-    background: linear-gradient(0deg, #03295e, transparent 32%);
-  }
-
-  .story {
-    padding: clamp(250px, 71vw, 380px) 0 34px;
-  }
-  .story h1 {
-    font-size: clamp(32px, 9.6vw, 52px);
-    margin: 17px 0;
-  }
-  .story p {
-    max-width: none;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-  .story .kicker {
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    gap: 8px;
-  }
-  .story .kicker:before {
-    width: 24px;
-  }
-  .story .action {
-    min-height: 48px;
-    margin-top: 22px;
-  }
-  .chapters {
-    padding-bottom: 35px;
-    gap: 12px;
-  }
-  .chapters button {
-    width: auto;
-    flex: 1;
-    font-size: 12px;
-    gap: 5px;
-    padding-top: 10px;
-  }
-  .chapters span {
-    display: none;
-  }
   .chief {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -893,10 +873,6 @@ html {
   letter-spacing: 0;
   line-height: 1.4;
 }
-.chapters button {
-  width: auto;
-  min-width: clamp(125px, 11vw, 180px);
-}
 @media (max-width: 960px) {
   .catalogue > img {
     display: block;
@@ -904,20 +880,8 @@ html {
     object-fit: cover;
     object-position: center 42%;
   }
-  .chapters button {
-    min-width: 0;
-    width: auto;
-    padding-right: 10px;
-  }
 }
 @media (max-width: 720px) {
-  .chapters button {
-    padding-right: 0;
-    white-space: nowrap;
-  }
-  .chapters {
-    gap: 8px;
-  }
   .catalogue {
     padding-block: 28px;
     gap: 20px;
@@ -927,14 +891,6 @@ html {
   }
   .guide-row {
     gap: 14px;
-  }
-  .story h1 {
-    font-size: clamp(31px, 9.2vw, 50px);
-  }
-}
-@media (max-width: 380px) {
-  .chapters button {
-    font-size: 11px;
   }
 }
 .showcase {
@@ -1143,50 +1099,9 @@ html {
   font-size: 21px;
   letter-spacing: -0.02em;
 }
-@media (max-width: 720px) {
-  .chapters {
-    padding-right: 40px;
-    gap: 9px;
-  }
-  .chapters button {
-    min-width: auto;
-    font-size: clamp(10px, 2.8vw, 13px);
-  }
-}
-.story h1 em {
-  display: block;
-}
-
-.story h1 {
-  color: white;
-}
-.story em {
-  color: #ffb571;
-}
-.story .action {
-  vertical-align: middle;
-}
-.story-link {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  font-weight: 600;
-  margin: 30px 0 0 24px;
-  vertical-align: middle;
-}
-.story-link:hover {
-  color: #ffd1a3;
-}
-.campaign .action:hover,
 #safety .action:hover {
   background: #ffca94;
   color: #00245c;
-}
-.story p {
-  color: #f2f7ff;
-}
-.chapters button {
-  border-color: #ffffff73;
 }
 .company-menu button {
   display: flex;
@@ -1322,23 +1237,12 @@ html {
     box-shadow: none;
     padding: 0 10px;
   }
-  .story-link {
-    display: flex;
-    margin-left: 0;
-    width: fit-content;
-  }
   .portfolio-stage {
     width: min(100%, 540px);
     justify-self: center;
   }
 }
 @media (max-width: 720px) {
-  .story h1 {
-    font-size: clamp(30px, 9vw, 51px);
-  }
-  .story-link {
-    font-size: 14px;
-  }
   .division-picker {
     display: grid;
     grid-template-columns: 1fr 1fr;

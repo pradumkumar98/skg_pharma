@@ -2,95 +2,87 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { SITE_CONFIG } from "@/data/site";
+
 const slides = [
   {
-    label: "Our purpose",
-    image: "family.webp",
+    label: "Brand",
+    image: SITE_CONFIG.homepagePoster,
     kicker: "SKG Pharma • A division of Pharma India®",
-    heading: "Healthcare starts",
-    accent: "close to home.",
-    text: "From the clinic around the corner to your neighbourhood pharmacy, SKG Pharma connects families with medicines, herbal formulations and nutritional supplements.",
-    link: "Explore our products",
-    url: "/#featured",
+    heading: "Advancing Healthcare.",
+    accent: "Enriching Lives.",
+    text: "We bring together pharmaceuticals, Ayurvedic formulations and nutritional supplements in one healthcare portfolio.",
+    link: "Discover Our Products",
+    url: "/products",
   },
   {
     label: "Quality",
-    image: "hero-pharma-quality.jpg",
+    image: "banner-options/quality-records-blue.webp",
     kicker: "Quality at SKG Pharma",
-    heading: "The checks behind",
-    accent: "every pack.",
-    text: "Before dispatch, we check the batch number, expiry date and seal. If you ever have a concern about a pack, those details help us trace it.",
-    link: "See our quality checks",
+    heading: "Behind Every Product.",
+    accent: "A Promise of Quality.",
+    text: "Before dispatch, we verify batch numbers and expiry dates against supply records and inspect cartons and seals.",
+    link: "Our Quality Commitment",
     url: "/quality",
   },
   {
-    label: "Partners",
-    image: "dispatch.webp",
+    label: "Partnerships",
+    image: "banner-options/partners-meeting-blue.webp",
     kicker: "Pharmacies, clinics and stockists",
-    heading: "Local partners.",
-    accent: "A shared purpose.",
-    text: "Tell us which products your patients ask for. Our team helps pharmacies, clinics and distributors plan supply for the communities they serve.",
-    link: "Partner with SKG",
+    heading: "Together,",
+    accent: "We Go Further.",
+    text: "We work with pharmacies, clinics and distributors to plan local supply and answer questions about product availability.",
+    link: "Partner With SKG Pharma",
     url: "/partnerships",
   },
 ];
-export function HeroMedia({ video }: { video: boolean }) {
+
+export function HeroMedia() {
   const [current, select] = useState(0);
-  const [paused, pause] = useState(false);
-  const s = slides[current];
+  const slide = slides[current];
+
   return (
-    <section
-      className={"campaign campaign-" + current}
-      aria-label="About SKG Pharma"
-    >
+    <section className="campaign" aria-label="About SKG Pharma">
       <div className="scenery">
         <Image
-          key={s.image}
-          src={"/images/" + s.image}
+          key={slide.image}
+          src={`/images/${slide.image}`}
           fill
           alt=""
-          preload
-          sizes="100vw"
+          fetchPriority={current === 0 ? "high" : "auto"}
+          loading="eager"
+          sizes="(max-width: 800px) 100vw, 80vw"
         />
-        {video && current === 1 && !paused && (
-          <video autoPlay loop muted playsInline src="/hero_video.mp4" />
-        )}
       </div>
-      <div className="wrap">
-        <div aria-live="polite" className="story" key={current}>
-          <div className="kicker">{s.kicker}</div>
+      <div className="wrap campaign-layout">
+        <div id="homepage-banner-content" aria-live="polite" className="story">
+          <div className="kicker">{slide.kicker}</div>
           <h1>
-            {s.heading} <em>{s.accent}</em>
+            {slide.heading} <span>{slide.accent}</span>
           </h1>
-          <p>{s.text}</p>
-          <Link className="action" href={s.url}>
-            {s.link}
-            <ArrowRight size={20} />
-          </Link>
-          {current === 0 && (
-            <Link className="story-link" href="/about-us">
-              Our company <ArrowRight size={17} />
+          <p>{slide.text}</p>
+          <div className="story-actions">
+            <Link className="action" href={slide.url}>
+              {slide.link}
+              <ArrowRight size={18} />
             </Link>
-          )}
-          {video && current === 1 && (
-            <button
-              className="ml-4"
-              aria-label={paused ? "Play video" : "Pause video"}
-              onClick={() => pause(!paused)}
-            >
-              {paused ? <Play /> : <Pause />}
-            </button>
-          )}
+            {current === 0 && (
+              <Link className="story-link" href="/about-us">
+                Explore SKG Pharma <ArrowRight size={16} />
+              </Link>
+            )}
+          </div>
         </div>
-        <div className="chapters">
+        <div className="chapters" role="group" aria-label="Homepage slides">
           {slides.map((item, i) => (
             <button
               key={item.label}
+              type="button"
+              aria-controls="homepage-banner-content"
               aria-pressed={i === current}
               onClick={() => select(i)}
             >
-              <span>0{i + 1}</span>
               {item.label}
             </button>
           ))}

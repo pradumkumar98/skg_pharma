@@ -5,6 +5,7 @@ export const navigation = [
   ["Patient support", "/patient-support"],
   ["Quality", "/quality"],
   ["Partnerships", "/partnerships"],
+  ["Careers", "/careers"],
   ["Our team", "/board"],
 ] as const;
 export const resources = [

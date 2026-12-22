@@ -2,7 +2,6 @@ import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Questions } from "@/components/Questions";
 export const metadata = pageMetadata("/");
-import { existsSync } from "node:fs";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -14,7 +13,7 @@ export default function Home() {
   return (
     <>
       <PageData path="/" />
-      <HeroMedia video={existsSync("public/hero_video.mp4")} />
+      <HeroMedia />
       <Showcase />
       <section className="deep assurance">
         <div className="wrap block-space split">

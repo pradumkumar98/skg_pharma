@@ -16,7 +16,7 @@ export const pages = {
   "/": [
     "SKG Pharma | Medicines, Herbal Products & Nutrition",
     "Explore SKG Pharma medicines, herbal products and supplements. Learn about our quality checks, read pack information and contact our team.",
-    "family.webp",
+    SITE_CONFIG.homepagePoster,
   ],
   "/patient-support": [
     "Patient support and medicine safety",
@@ -50,13 +50,18 @@ export const pages = {
   ],
   "/board": [
     "Leadership and business partners",
-    "Meet Santosh Kumar Gupta, Abhilash Kumar Gupta and Anuj Gupta, the partners behind SKG Pharma’s operations and business development.",
+    "Meet Santosh Kumar Gupta, Abhilash Kumar Gupta and Anuj Singh, the partners behind SKG Pharma’s operations and business development.",
     "office.jpg",
   ],
   "/partnerships": [
     "Distribution partnerships",
     "Explore SKG Pharma distribution partnerships for pharmacies, stockists and institutions. Learn what to include in a supply or territory enquiry.",
     "dispatch.webp",
+  ],
+  "/careers": [
+    "Careers and job enquiries",
+    "Contact SKG Pharma about careers in pharmaceutical sales, pharmacy operations and business support. Share your experience or send your CV by email.",
+    "careers-team.webp",
   ],
 } as const;
 
@@ -70,10 +75,10 @@ export function metadataFor(
   const preview =
     path === "/"
       ? {
-          url: absolute("/images/skg-family.jpg"),
-          alt: "SKG Pharma • Healthcare starts close to home.",
-          width: 1200,
-          height: 630,
+          url: absolute(image),
+          alt: "A healthcare professional speaking with a family",
+          width: 1672,
+          height: 941,
         }
       : { url: absolute(image), alt: title };
   const fullTitle = path === "/" ? title : title + " | SKG Pharma";

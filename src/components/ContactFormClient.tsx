@@ -6,13 +6,15 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { buildWhatsAppUrl } from "@/data/site";
 
+const CAREER_ENQUIRY = "Career enquiry";
+
 const INQUIRY_TYPES = [
   "Product or label question",
   "Packaging concern",
   "Wholesale / Stockist Order",
   "PCD / Distribution Partnership",
   "Institutional / Clinic Supply",
-
+  CAREER_ENQUIRY,
   "General Business Enquiry",
 ];
 
@@ -32,10 +34,12 @@ export function ContactFormClient() {
       trade: "Wholesale / Stockist Order",
       quality: "Packaging concern",
       partner: "PCD / Distribution Partnership",
+      career: CAREER_ENQUIRY,
     }[searchParams.get("topic") ?? ""] ??
     INQUIRY_TYPES[0];
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const product = selectedProduct ?? initialProduct;
+  const isCareerEnquiry = inquiryType === CAREER_ENQUIRY;
+  const product = isCareerEnquiry ? "" : (selectedProduct ?? initialProduct);
   const [message, setMessage] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -197,7 +201,7 @@ export function ContactFormClient() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
+        <div className={isCareerEnquiry ? "sm:col-span-2" : undefined}>
           <label
             htmlFor="contact-type"
             className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
@@ -218,27 +222,29 @@ export function ContactFormClient() {
           </select>
         </div>
 
-        <div>
-          <label
-            htmlFor="contact-product"
-            className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
-          >
-            Product name
-          </label>
-          <select
-            id="contact-product"
-            value={product}
-            onChange={(e) => setSelectedProduct(e.target.value)}
-            className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/15"
-          >
-            <option value="">Other or not sure</option>
-            {PRODUCTS.map((p) => (
-              <option key={p.slug} value={p.name}>
-                {p.name} ({p.packing})
-              </option>
-            ))}
-          </select>
-        </div>
+        {!isCareerEnquiry && (
+          <div>
+            <label
+              htmlFor="contact-product"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
+            >
+              Product name
+            </label>
+            <select
+              id="contact-product"
+              value={product}
+              onChange={(e) => setSelectedProduct(e.target.value)}
+              className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/15"
+            >
+              <option value="">Other or not sure</option>
+              {PRODUCTS.map((p) => (
+                <option key={p.slug} value={p.name}>
+                  {p.name} ({p.packing})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       <div>
@@ -246,7 +252,8 @@ export function ContactFormClient() {
           htmlFor="contact-message"
           className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700"
         >
-          Your question <span className="text-red-500">*</span>
+          {isCareerEnquiry ? "Qualifications and experience" : "Your question"}{" "}
+          <span className="text-red-500">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -254,7 +261,11 @@ export function ContactFormClient() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="How can we help? Please leave out personal medical information."
+          placeholder={
+            isCareerEnquiry
+              ? "Share your city, qualifications, experience and the type of role you are interested in."
+              : "How can we help? Please leave out personal medical information."
+          }
           className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-900 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/15"
         />
       </div>

@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   brandName: "SKG PHARMA",
   parentDivision: "A Division of Pharma India®",
+  homepagePoster: "banner-options/brand-community-blue.webp",
   tagline: "Quality-Assured Pharmaceutical & Herbal Formulations",
   subTagline:
     "Delivering trusted, batch-verified medicines and wellness solutions across India through ethical sourcing and disciplined distribution.",
@@ -8,7 +9,7 @@ export const SITE_CONFIG = {
   email: "skgpharma51@gmail.com",
   phoneDisplay: "+91-8881867000",
   phoneHref: "tel:+918881867000",
-  whatsappNumber: "918881867000",
+  whatsappNumber: "919236085559",
   whatsappDefaultMessage:
     "Hello SKG Pharma team, I have a question about an SKG Pharma product.",
   businessHours: "Monday – Saturday, 10:00 AM – 6:30 PM",
