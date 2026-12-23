@@ -1,7 +1,7 @@
 import { PageData } from "@/components/PageData";
 import { pageMetadata } from "@/lib/seo";
 import { Editorial, Story, Steps, Partner } from "@/components/Editorial";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 export const metadata = pageMetadata("/partnerships");
 export default function Partnerships() {
   return (

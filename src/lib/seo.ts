@@ -63,6 +63,21 @@ export const pages = {
     "Contact SKG Pharma about careers in pharmaceutical sales, pharmacy operations and business support. Share your experience or send your CV by email.",
     "careers-team.webp",
   ],
+  "/privacy-policy": [
+    "Privacy policy",
+    "How SKG Pharma collects, uses and protects information shared through our website contact form, email or WhatsApp enquiries.",
+    "office.jpg",
+  ],
+  "/terms": [
+    "Terms of use",
+    "Terms governing use of the SKG Pharma website, product information, intellectual property and business or trade enquiries.",
+    "office.jpg",
+  ],
+  "/medical-disclaimer": [
+    "Medical disclaimer",
+    "Important notice explaining that SKG Pharma website content is for reference only and does not replace advice from a qualified healthcare professional.",
+    "pack-support.webp",
+  ],
 } as const;
 
 export function metadataFor(

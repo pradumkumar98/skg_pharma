@@ -1,5 +1,5 @@
 import { PageData } from "@/components/PageData";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { Editorial } from "@/components/Editorial";
 import { SITE_CONFIG as site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";

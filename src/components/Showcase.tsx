@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProductBySlug, type Product } from "@/data/products";
 import { spotlights } from "@/data/spotlights";

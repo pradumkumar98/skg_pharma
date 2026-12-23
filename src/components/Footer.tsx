@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { navigation, resources } from "@/data/ranges";
 import { SITE_CONFIG as site } from "@/data/site";
 export function Footer() {
@@ -42,11 +42,12 @@ export function Footer() {
           </div>
         </div>
         <div className="legal">
-          © SKG Pharma · A division of Pharma India®{" "}
-          <span>
-            Product information is for reference only. Consult a qualified
-            healthcare professional for medical advice.
-          </span>
+          <span>© SKG Pharma · A division of Pharma India®</span>
+          <nav className="legal-links" aria-label="Legal">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Use</Link>
+            <Link href="/medical-disclaimer">Medical Disclaimer</Link>
+          </nav>
         </div>
       </div>
     </footer>

@@ -4,7 +4,7 @@ export const dynamicParams = false;
 import { ProductPoster } from "@/components/Showcase";
 import { spotlights } from "@/data/spotlights";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 

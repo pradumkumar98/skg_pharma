@@ -11,7 +11,6 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { LenisProvider } from "@/components/LenisProvider";
 import { SITE_CONFIG } from "@/data/site";
 
 const hindi = Noto_Sans_Devanagari({
@@ -61,12 +60,10 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900">
         <CompanyData />
-        <LenisProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-        </LenisProvider>
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

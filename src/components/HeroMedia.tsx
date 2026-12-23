@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";

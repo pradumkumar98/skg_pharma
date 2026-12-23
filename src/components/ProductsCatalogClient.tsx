@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "@/components/SiteLink";
+import { Search, X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Partner } from "./Editorial";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import {
   PRODUCTS,
@@ -27,6 +30,37 @@ const arrangements = {
 };
 const CATEGORIES = Array.from(new Set(PRODUCTS.map((p) => p.category)));
 
+function searchWords(value: string) {
+  return value.toLowerCase().match(/[a-z]+|\d+(?:\.\d+)?/g) ?? [];
+}
+
+const searchableProducts = PRODUCTS.map((product) => {
+  const fields = [
+    product.name,
+    product.subtitle,
+    product.shortComposition,
+    ...product.ingredients.map(({ name, strength }) => `${name} ${strength ?? ""}`),
+  ];
+  const words = searchWords(fields.join(" "));
+  return {
+    product,
+    text: words.join(" "),
+    compactName: searchWords(product.name).join(""),
+    words: new Set(words),
+  };
+});
+
+function updateUrl(changes: Record<string, string>) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== window.location.href) {
+    window.history.replaceState(null, "", url);
+  }
+}
+
 export function ProductsCatalogClient() {
   const searchParams = useSearchParams();
 
@@ -34,43 +68,46 @@ export function ProductsCatalogClient() {
     (searchParams.get("division") as ProductDivision | "All") || "All";
   const form = (searchParams.get("form") as DosageForm | "All") || "All";
   const category = searchParams.get("category") || "All";
+  const query = searchParams.get("q") ?? "";
 
-  return <ProductList division={division} form={form} category={category} />;
+  return <ProductList division={division} form={form} category={category} query={query} />;
 }
 
 export function ProductList({
   division = "All",
   form = "All",
   category = "All",
+  query = "",
 }: {
   division?: ProductDivision | "All";
   form?: DosageForm | "All";
   category?: string;
+  query?: string;
 }) {
-  const router = useRouter();
-  const updateUrl = (
-    nextDiv: ProductDivision | "All",
-    nextForm: DosageForm | "All",
-    nextCat: string,
-  ) => {
-    const params = new URLSearchParams();
+  const searchInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const input = searchInput.current;
+    // Next updates search params in a transition, so read the current URL before syncing the input.
+    const currentQuery = new URLSearchParams(window.location.search).get("q") ?? "";
+    if (input && input.value !== currentQuery) input.value = currentQuery;
+  }, [query]);
 
-    if (nextDiv !== "All") params.set("division", nextDiv);
-    if (nextForm !== "All") params.set("form", nextForm);
-    if (nextCat !== "All") params.set("category", nextCat);
-    const qs = params.toString();
-    router.replace(qs ? `/products?${qs}` : "/products", { scroll: false });
-  };
-
-  const filtered = PRODUCTS.filter(
-    (p) =>
-      (division === "All" || p.division === division) &&
-      (form === "All" || p.form === form) &&
-      (category === "All" || p.category === category),
+  const terms = searchWords(query);
+  const filtered = searchableProducts.filter(
+    ({ product, text, compactName, words }) =>
+      (division === "All" || product.division === division) &&
+      (form === "All" || product.form === form) &&
+      (category === "All" || product.category === category) &&
+      terms.every((term) =>
+        /^\d/.test(term)
+          ? words.has(term)
+          : text.includes(term) || compactName.includes(term),
+      ),
   );
 
   const clearAll = () => {
-    router.replace("/products", { scroll: false });
+    updateUrl({ q: "", division: "", form: "", category: "" });
+    searchInput.current?.focus();
   };
 
   return (
@@ -105,6 +142,34 @@ export function ProductList({
         </div>
       </section>
       <section className="wrap py-12">
+        <div className="catalogue-search" role="search" aria-label="Product catalogue">
+          <label htmlFor="catalogue-query">Search by brand or ingredient</label>
+          <div className="catalogue-search-field">
+            <Search size={19} aria-hidden="true" />
+            <input
+              id="catalogue-query"
+              ref={searchInput}
+              type="search"
+              name="q"
+              autoComplete="off"
+              defaultValue={query}
+              placeholder="e.g. CEFIDOX-200 or cefpodoxime"
+              onChange={(e) => updateUrl({ q: e.target.value })}
+            />
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  updateUrl({ q: "" });
+                  searchInput.current?.focus();
+                }}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
         <div
           className="division-picker"
           role="group"
@@ -114,7 +179,7 @@ export function ProductList({
             <button
               key={value}
               aria-pressed={division === value}
-              onClick={() => updateUrl(value, "All", "All")}
+              onClick={() => updateUrl({ division: value === "All" ? "" : value, form: "", category: "" })}
             >
               {rangeNames[value]}
             </button>
@@ -125,7 +190,7 @@ export function ProductList({
             aria-label="Dosage form"
             value={form}
             onChange={(e) =>
-              updateUrl(division, e.target.value as DosageForm, category)
+              updateUrl({ form: e.target.value === "All" ? "" : e.target.value })
             }
           >
             {DOSAGE_FORMS.map((d) => (
@@ -137,14 +202,14 @@ export function ProductList({
           <select
             aria-label="Category"
             value={category}
-            onChange={(e) => updateUrl(division, form, e.target.value)}
+            onChange={(e) => updateUrl({ category: e.target.value === "All" ? "" : e.target.value })}
           >
             <option value="All">All categories</option>
             {CATEGORIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
-          <button onClick={clearAll}>Clear filters</button>
+          <button onClick={clearAll}>Reset search and filters</button>
         </div>
         <p className="mt-6" role="status">
           {filtered.length === PRODUCTS.length
@@ -155,18 +220,19 @@ export function ProductList({
         </p>
         {filtered.length ? (
           <div className="tiles">
-            {filtered.map((product) => (
+            {filtered.map(({ product }) => (
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
         ) : (
           <div className="py-16 text-center">
             <h2 className="text-2xl font-bold">
-              No products match these filters
+              No matching products
             </h2>
-            <a href="/contact-us#inquiry" className="more mr-6">
+            <p className="mt-2">Try a different brand or ingredient, or reset the filters.</p>
+            <Link href="/contact-us#inquiry" className="more mr-6">
               Ask about a pack →
-            </a>
+            </Link>
             <button onClick={clearAll} className="more">
               Show all products
             </button>

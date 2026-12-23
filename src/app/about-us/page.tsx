@@ -7,7 +7,7 @@ import {
   Partner,
   Offices,
 } from "@/components/Editorial";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 export const metadata = pageMetadata("/about-us");
 export default function About() {
   return (

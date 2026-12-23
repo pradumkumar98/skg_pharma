@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Questions } from "@/components/Questions";
 export const metadata = pageMetadata("/");
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroMedia } from "@/components/HeroMedia";
 import { Showcase } from "@/components/Showcase";
